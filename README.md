@@ -8,7 +8,7 @@ Site bilíngue em português e inglês, com tema claro e escuro. A página reún
 
 - [AgroRisk 2.0](https://github.com/trenkiz17/Agro_risk2.0) — TCC sobre gestão de propriedades e safras. O painel exibido no site é ilustrativo.
 - [Fut Style](https://trenkiz17.github.io/futslyle-leo/) — catálogo com filtros, favoritos e pedido simulado.
-- [Elevador](https://trenkiz17.github.io/felipe-barbosa/) — simulação interativa com fila de chamadas.
+- [Elevador](https://trenkiz17.github.io/elevador-3d/) — simulação interativa com fila de chamadas.
 - [Xexéu 5](https://trenkiz17.github.io/xexeu5beerrestaurante/) — cardápio semanal e montagem de marmitas.
 - [Agenda](https://trenkiz17.github.io/-LocalStorage/) — busca por nome e favoritos salvos no navegador.
 - [Entrelinhas](https://github.com/trenkiz17/aula_Jinja_-Correto) — biblioteca com API e testes em Flask.
