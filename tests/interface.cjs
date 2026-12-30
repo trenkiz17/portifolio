@@ -13,7 +13,7 @@ assert.equal(d.querySelectorAll(".skill-group").length, 4);
 w.eval(fs.readFileSync("script.js", "utf8"));
 for (const e of d.querySelectorAll('a[href^="#"]'))
   assert.ok(d.getElementById(e.hash.slice(1)));
-for (const [k, n] of Object.entries({ web: 3, logic: 1, data: 2, all: 6 })) {
+for (const [k, n] of Object.entries({ web: 5, logic: 4, data: 4, support: 2, all: 15 })) {
   $('[data-filter="' + k + '"]').click();
   assert.equal(d.querySelectorAll(".work:not([hidden])").length, n);
 }
@@ -23,12 +23,14 @@ d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
 assert.equal(d.activeElement, $("#menu-toggle"));
 $("#lang-toggle").click();
 assert.equal(d.documentElement.lang, "en");
+assert.equal(d.querySelectorAll('a[href^="apps/"]').length, 8);
+assert.match($('[data-i18n="app0"]').textContent, /virtual plant/);
 assert.equal($(".work-actions a").textContent, "Open demo ↗");
 $("#theme-toggle").click();
 assert.equal(d.documentElement.dataset.theme, "light");
 $("#lang-toggle").click();
 assert.equal(d.documentElement.lang, "pt-BR");
-assert.equal(d.querySelectorAll(".work-actions a").length, 12);
+assert.equal(d.querySelectorAll(".work-actions a").length, 30);
 assert.equal(
   $('a[href^="mailto:"]').href.slice(7),
   $("#copy-email").dataset.email,

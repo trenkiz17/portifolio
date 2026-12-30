@@ -26,7 +26,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <!-- Visual integrado: este arquivo funciona sem style.css externo -->
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
   <noscript>
     <style>
       .reveal {
@@ -266,13 +266,122 @@
                 </svg></span></a>
           </div>
         </article>
-        <div class="filters" hidden>
+        <div class="filters" id="laboratorio" hidden>
           <button type="button" data-filter="all" aria-pressed="true" data-i18n="all">Todos</button>
           <button type="button" data-filter="web" aria-pressed="false" data-i18n="web">Interfaces</button>
           <button type="button" data-filter="logic" aria-pressed="false" data-i18n="logic">Automação</button>
           <button type="button" data-filter="data" aria-pressed="false" data-i18n="data">Dados e APIs</button>
+          <button type="button" data-filter="support" aria-pressed="false" data-i18n="support">Suporte</button>
         </div>
         <div class="work-grid">
+          <article class="work app-card" data-group="logic">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/IndusView/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>JavaScript · SVG · Canvas</small>
+              <h3>IndusView</h3>
+              <p data-i18n="app0">Opere uma planta virtual, provoque uma falha na bomba e acompanhe o nível dos tanques.</p>
+              <div class="work-actions">
+                <a href="apps/IndusView/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/IndusView" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="support">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/ChamadoTI/main/docs/painel.png" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>Python · Flask · SQLite</small>
+              <h3>ChamadoTI</h3>
+              <p data-i18n="app1">Conheça a central de suporte com chamados, inventário, prazos de SLA e perfis de acesso.</p>
+              <div class="work-actions">
+                <a href="https://github.com/trenkiz17/ChamadoTI#comece-em-três-passos" target="_blank" rel="noopener noreferrer" data-i18n="localSetup">Como instalar ↗</a>
+                <a href="https://github.com/trenkiz17/ChamadoTI" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="support">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/PC-Doctor/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>Python · psutil · Flask</small>
+              <h3>PC Doctor</h3>
+              <p data-i18n="app2">Explore a prévia simulada ou baixe o monitor para medir CPU, memória e disco localmente.</p>
+              <div class="work-actions">
+                <a href="apps/PC-Doctor/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/PC-Doctor" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="web">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/LabOS/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>JavaScript · Pointer Events</small>
+              <h3>LabOS</h3>
+              <p data-i18n="app3">Abra janelas, salve notas e alterne entre os aplicativos do desktop virtual.</p>
+              <div class="work-actions">
+                <a href="apps/LabOS/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/LabOS" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="data">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/StockFlow/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>JavaScript · Code 39</small>
+              <h3>StockFlow</h3>
+              <p data-i18n="app4">Registre movimentações por código de barras e veja quais produtos precisam de reposição.</p>
+              <div class="work-actions">
+                <a href="apps/StockFlow/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/StockFlow" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="logic">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/EnergyTrack/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>JavaScript · HTML5</small>
+              <h3>EnergyTrack</h3>
+              <p data-i18n="app5">Compare o consumo mensal dos aparelhos e simule uma redução no tempo de uso.</p>
+              <div class="work-actions">
+                <a href="apps/EnergyTrack/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/EnergyTrack" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="logic">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/AutoOffice/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>Python · CSV</small>
+              <h3>AutoOffice</h3>
+              <p data-i18n="app6">Remova duplicatas de um CSV no navegador ou organize cópias por extensão com Python.</p>
+              <div class="work-actions">
+                <a href="apps/AutoOffice/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/AutoOffice" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="web">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/AgendaPro/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>JavaScript · iCalendar</small>
+              <h3>AgendaPro</h3>
+              <p data-i18n="app7">Agende serviços, detecte conflitos por profissional e exporte compromissos para o calendário.</p>
+              <div class="work-actions">
+                <a href="apps/AgendaPro/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/AgendaPro" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work app-card" data-group="data">
+            <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/FinControl/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
+            <div class="work-body">
+              <small>JavaScript · localStorage</small>
+              <h3>FinControl</h3>
+              <p data-i18n="app8">Registre receitas e despesas e acompanhe a evolução de uma meta mensal.</p>
+              <div class="work-actions">
+                <a href="apps/FinControl/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/FinControl" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
           <article class="work" data-group="web">
             <div class="art art-0" aria-hidden="true"><img loading="lazy" src="https://trenkiz17.github.io/futslyle-leo/imgi/Lamine-Yamal-adidas.jpg" alt=""><b>FUT STYLE</b></div>
             <div class="work-body">
@@ -506,7 +615,7 @@
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- Tradução integrada: o seletor PT/EN não depende de um script.js antigo em cache. -->
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=8"></script>
 </body>
 
 </html>

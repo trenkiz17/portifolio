@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FinControl</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #115c51;
+        --bright: #62ddba;
+      }
+      section + section {
+        margin-top: 16px;
+      }
+      #goalForm {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        display: flex;
+        align-items: end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #goalForm label {
+        margin: 0;
+        flex: 1;
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="">
+    <header>
+      <b><i aria-hidden="true">◒</i>FinControl</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Organização pessoal</small>
+        <h1>Orçamento mensal</h1>
+        <p>
+          Registre receitas e despesas, distribua os gastos por categoria e
+          acompanhe sua meta.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <nav>
+        <label
+          >Mês de referência<input type="month" id="month" required /></label
+        ><button id="export">Baixar CSV do mês</button
+        ><button id="clear">Limpar mês</button>
+      </nav>
+      <div class="split">
+        <div>
+          <section>
+            <h2>Gastos por categoria</h2>
+            <div id="chart"></div>
+            <form id="goalForm">
+              <label
+                >Meta de economia no mês (R$)<input
+                  type="number"
+                  id="goal"
+                  required
+                  min=".01"
+                  max="100000000"
+                  step=".01" /></label
+              ><button>Atualizar meta</button>
+            </form>
+            <div class="line">
+              <progress id="progress" max="100" aria-label="Meta"></progress
+              ><small id="status"></small>
+            </div>
+          </section>
+          <section>
+            <h2>Movimentações</h2>
+            <label
+              >Filtrar por descrição ou categoria<input type="search" id="q"
+            /></label>
+            <div id="list"></div>
+          </section>
+        </div>
+        <section>
+          <h2 id="title">Novo lançamento</h2>
+          <form id="entry">
+            <label
+              >Tipo<select id="kind">
+                <option>Despesa</option>
+                <option>Receita</option>
+              </select></label
+            >
+            <label>Descrição<input required maxlength="70" id="name" /></label
+            ><label
+              >Valor (R$)<input
+                id="amount"
+                type="number"
+                min=".01"
+                max="100000000"
+                step=".01"
+                required
+            /></label>
+            <label>Data<input type="date" required id="when" /></label>
+            <label
+              >Categoria<input
+                list="categories"
+                required
+                maxlength="30"
+                id="category"
+            /></label>
+            <datalist id="categories">
+              <option>Transporte</option>
+              <option>Alimentação</option>
+              <option>Educação</option>
+              <option>Trabalho</option>
+              <option>Moradia</option>
+              <option>Lazer</option>
+            </datalist>
+            <button class="primary">Salvar</button>
+            <button type="button" id="cancel">Cancelar</button>
+          </form>
+          <p class="line">
+            Os exemplos são fictícios. As alterações ficam neste navegador. Use
+            Limpar mês para começar do zero.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/FinControl">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

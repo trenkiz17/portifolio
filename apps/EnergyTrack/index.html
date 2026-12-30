@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EnergyTrack</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #126446;
+        --bright: #84e3ac;
+      }
+      section + section {
+        margin-top: 16px;
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="">
+    <header>
+      <b><i aria-hidden="true">ϟ</i>EnergyTrack</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Planejamento de energia</small>
+        <h1>Consumo por aparelho</h1>
+        <p>
+          Compare cenários de uso e estime o custo mensal a partir da potência e
+          da tarifa.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <div class="split">
+        <div>
+          <section>
+            <h2>Distribuição do consumo</h2>
+            <div id="bars"></div>
+            <div class="hero" style="padding: 20px; border-radius: 14px">
+              <small>Simule uma redução no tempo de uso</small
+              ><label
+                ><output id="percent"></output
+                ><input id="reduce" type="range" min="0" max="90" value="15"
+              /></label>
+              <h2 id="savings"></h2>
+              <p id="projection"></p>
+            </div>
+          </section>
+          <section>
+            <div class="row">
+              <h2>Aparelhos</h2>
+              <button id="export">Baixar CSV</button>
+            </div>
+            <div id="list"></div>
+          </section>
+        </div>
+        <div>
+          <section>
+            <h2>Parâmetros</h2>
+            <form id="config">
+              <label
+                >Tarifa estimada (R$/kWh)<input
+                  id="rate"
+                  type="number"
+                  step=".0001"
+                  min="0"
+                  max="1000"
+                  required /></label
+              ><label
+                >Meta mensal (kWh)<input
+                  id="goal"
+                  type="number"
+                  min="1"
+                  max="1000000"
+                  required /></label
+              ><button>Aplicar</button>
+            </form>
+          </section>
+          <section>
+            <h2 id="title">Novo aparelho</h2>
+            <form id="add">
+              <label>Nome<input id="name" maxlength="55" required /></label
+              ><label
+                >Potência (W)<input
+                  type="number"
+                  id="watts"
+                  min=".01"
+                  max="1000000"
+                  step=".01"
+                  required /></label
+              ><label
+                >Horas de uso por dia<input
+                  id="hours"
+                  type="number"
+                  min=".01"
+                  max="24"
+                  step=".01"
+                  required /></label
+              ><label
+                >Dias por mês<input
+                  id="days"
+                  type="number"
+                  min="1"
+                  max="31"
+                  value="30"
+                  required /></label
+              ><label
+                >Unidades<input
+                  id="qty"
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value="1"
+                  required /></label
+              ><button class="primary">Salvar aparelho</button>
+              <button type="reset">Limpar</button>
+            </form>
+          </section>
+        </div>
+      </div>
+      <p>
+        Estimativa com potência constante e tarifa única. Impostos e cobranças
+        fixas não são calculados separadamente.
+      </p>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/EnergyTrack">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

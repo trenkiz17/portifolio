@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IndusView</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #10636c;
+        --bright: #58e4cb;
+      }
+      section {
+        margin-bottom: 15px;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+      }
+      #pump {
+        margin-bottom: 18px;
+      }
+      svg {
+        width: 100%;
+      }
+      #stream {
+        animation: run 1.2s linear infinite;
+      }
+      @keyframes run {
+        to {
+          stroke-dashoffset: -76;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #stream {
+          animation: none;
+        }
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="night">
+    <header>
+      <b><i aria-hidden="true">◫</i>IndusView</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Automação industrial</small>
+        <h1>Estação de transferência</h1>
+        <p>
+          Opere uma planta virtual, simule falhas e acompanhe a resposta dos
+          reservatórios.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <nav>
+        <span class="badge">Simulação isolada</span
+        ><button id="pause">Pausar</button><button id="log">Exportar CSV</button
+        ><button id="reset">Reiniciar</button>
+      </nav>
+      <div class="split">
+        <div>
+          <section>
+            <div class="row">
+              <h2>Processo · linha 01</h2>
+              <span id="mode" class="badge"></span>
+            </div>
+            <svg
+              viewBox="0 0 610 246"
+              role="img"
+              aria-label="Transferência de água do tanque A para B"
+            >
+              <defs>
+                <linearGradient id="water" x2="0" y2="1">
+                  <stop stop-color="#35cbd2" />
+                  <stop offset="1" stop-color="#195bb0" />
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="#7290a5" stroke-width="9">
+                <path d="M0 53H65M184 171H248V49H421M544 171H610" />
+              </g>
+              <path
+                id="stream"
+                d="M184 171H248V49H421"
+                fill="none"
+                stroke="#54e9cd"
+                stroke-width="5"
+                stroke-dasharray="12 7"
+              />
+              <g fill="var(--paper)" stroke="#7597ab" stroke-width="3">
+                <rect x="54" y="20" width="140" height="180" rx="16" />
+                <rect x="412" y="20" width="140" height="180" rx="16" />
+              </g>
+              <g fill="url(#water)">
+                <rect id="a" x="60" width="128" rx="9" />
+                <rect id="b" x="418" width="128" rx="9" />
+              </g>
+              <circle id="motor" cx="330" cy="49" r="24" />
+              <path d="M322 35L343 49L322 63Z" fill="#13253a" />
+              <g
+                fill="currentColor"
+                text-anchor="middle"
+                font-size="17"
+                font-weight="bold"
+              >
+                <text x="124" y="230">TK-01 · 1.000 L</text>
+                <text x="482" y="230">TK-02 · 1.000 L</text>
+                <text x="330" y="96">B-01</text>
+                <text id="av" x="124" y="114" />
+                <text id="bv" x="482" y="114" />
+              </g>
+            </svg>
+          </section>
+          <section>
+            <h2>Tendências de nível · últimos 90 ciclos</h2>
+            <canvas id="plot" width="900" height="215"></canvas
+            ><small>Verde · TK-01　 Azul · TK-02　 Escala de 0 a 100%</small>
+          </section>
+        </div>
+        <div>
+          <section>
+            <h2>Comandos virtuais</h2>
+            <label
+              >Perfil<select id="role">
+                <option>Operador</option>
+                <option>Observador</option>
+              </select></label
+            >
+            <fieldset id="controls">
+              <label
+                >Controle<select id="auto">
+                  <option>Automático</option>
+                  <option>Manual</option>
+                </select></label
+              >
+              <button id="pump">Bomba</button>
+              <label
+                >Válvula de saída <output id="percent"></output
+                ><input id="valve" type="range" min="0" max="100" value="50"
+              /></label>
+              <label
+                >Cenário<select id="fault">
+                  <option>Normal</option>
+                  <option>Falha na bomba</option>
+                  <option>Vazamento no TK-02</option>
+                  <option>Motor aquecido</option>
+                </select></label
+              >
+            </fieldset>
+            <small>Modelo didático sem ligação com equipamentos.</small>
+          </section>
+          <section>
+            <div class="row">
+              <h2>Alarmes</h2>
+              <button id="ack">Reconhecer</button>
+            </div>
+            <div id="alarms"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/IndusView">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

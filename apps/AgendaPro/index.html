@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AgendaPro</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #723eb3;
+        --bright: #ceabff;
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="">
+    <header>
+      <b><i aria-hidden="true">▦</i>AgendaPro</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Agenda de serviços</small>
+        <h1>Atendimentos</h1>
+        <p>
+          Organize horários por profissional e evite sobreposição de reservas.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <div class="row">
+        <nav>
+          <button id="prev" aria-label="Dia anterior">←</button
+          ><input
+            aria-label="Dia"
+            id="day"
+            type="date"
+            style="width: auto"
+          /><button id="next" aria-label="Próximo dia">→</button
+          ><button id="today">Hoje</button>
+        </nav>
+        <button id="export">Exportar dia · calendário</button>
+      </div>
+      <div class="split">
+        <section>
+          <h2 id="date"></h2>
+          <label>Profissional<select id="filter"></select></label>
+          <div id="list"></div>
+        </section>
+        <section>
+          <h2 id="title">Agendar serviço</h2>
+          <form id="book">
+            <label>Cliente<input id="client" required maxlength="60" /></label>
+            <label
+              >Serviço<input
+                id="service"
+                list="services"
+                required
+                maxlength="70" /></label
+            ><datalist id="services">
+              <option>Consultoria</option>
+              <option>Manutenção</option>
+              <option>Instalação</option>
+            </datalist>
+            <label
+              >Profissional<input
+                id="person"
+                required
+                list="people"
+                maxlength="55" /></label
+            ><datalist id="people"></datalist>
+            <label>Data<input id="when" required type="date" /></label
+            ><label>Início<input type="time" id="start" required /></label>
+            <label
+              >Duração em minutos<input
+                type="number"
+                min="5"
+                step="5"
+                max="600"
+                id="length"
+                value="30"
+                required
+            /></label>
+            <label
+              >Valor (R$)<input
+                type="number"
+                step=".01"
+                min="0"
+                max="1000000"
+                id="price"
+                value="0"
+                required
+            /></label>
+            <button class="primary">Salvar</button>
+            <button type="button" id="cancel">Limpar</button>
+          </form>
+          <small class="line"
+            >Agenda local · horários do dispositivo. Use nomes fictícios.</small
+          >
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/AgendaPro">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

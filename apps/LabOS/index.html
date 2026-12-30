@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LabOS</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #3846af;
+        --bright: #98c9ff;
+      }
+      .intro {
+        margin: 20px 0;
+      }
+      .intro h1 {
+        font-size: 26px;
+      }
+      #desktop {
+        isolation: isolate;
+        position: relative;
+        overflow: hidden;
+        min-height: 610px;
+        height: 70vh;
+        border-radius: 22px;
+        background: #313567;
+      }
+      .wall {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      #launch {
+        position: absolute;
+        top: 18px;
+        left: 10px;
+        align-items: stretch;
+        flex-direction: column;
+      }
+      #launch button {
+        width: 98px;
+        border: none;
+        background: #0d113526;
+        color: white;
+        padding: 9px 3px;
+        font-size: 13px;
+        text-shadow: 0 1px 5px #172339;
+      }
+      #launch button:hover {
+        background: #ffffff30;
+      }
+      #launch span {
+        margin: auto auto 4px;
+        background: linear-gradient(135deg, #80bffe, #3051c6);
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        width: 45px;
+        height: 45px;
+        font-size: 25px;
+      }
+      #launch button:nth-child(2) span {
+        background: #c88320;
+      }
+      #launch button:nth-child(3) span {
+        background: #108a79;
+      }
+      #launch button:nth-child(4) span {
+        background: #6a47c6;
+      }
+      #dock {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 9px 14px;
+        gap: 10px;
+        background: #09152dc9;
+        backdrop-filter: blur(18px);
+        display: flex;
+        align-items: center;
+        z-index: 100000;
+        color: white;
+      }
+      #dock button {
+        background: #ffffff16;
+        border: none;
+        color: white;
+        padding: 9px 13px;
+      }
+      #tasks {
+        flex: 1;
+        flex-wrap: nowrap;
+        overflow: auto;
+      }
+      #tasks button.active {
+        box-shadow: inset 0 -3px #8fcfff;
+      }
+      .win {
+        position: absolute;
+        width: min(490px, 92%);
+        height: 410px;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #ffffff33;
+        background: var(--paper);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px #05102e66;
+      }
+      .win.max {
+        inset: 0 0 60px !important;
+        width: 100%;
+        height: auto;
+      }
+      .titlebar {
+        cursor: move;
+        user-select: none;
+        touch-action: none;
+        background: #7b8aa325;
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .titlebar b {
+        flex: 1;
+      }
+      .titlebar button {
+        padding: 4px 10px;
+      }
+      .content {
+        overflow: auto;
+        padding: 18px;
+        flex: 1;
+      }
+      #note {
+        resize: vertical;
+        height: 155px;
+      }
+      #keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      #display {
+        font: 26px monospace;
+        text-align: right;
+        margin-bottom: 10px;
+      }
+      @media (max-width: 670px) {
+        .win {
+          left: 3% !important;
+          top: 3% !important;
+          width: 94%;
+          height: 80%;
+        }
+        #clock {
+          display: none;
+        }
+        #dock {
+          gap: 4px;
+          padding: 8px;
+        }
+        #dock button {
+          padding: 9px;
+        }
+        #desktop {
+          height: 640px;
+        }
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="night">
+    <header>
+      <b><i aria-hidden="true">❖</i>LabOS</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Laboratório de interfaces</small>
+        <h1>Área de trabalho</h1>
+        <p>
+          Abra janelas, organize notas e explore um sistema de arquivos virtual.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <div id="desktop">
+        <svg
+          class="wall"
+          viewBox="0 0 1080 620"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="sky" x2="0.1" y2="1">
+              <stop stop-color="#172157" />
+              <stop offset=".57" stop-color="#8564bd" />
+              <stop offset="1" stop-color="#f5ad92" />
+            </linearGradient>
+            <linearGradient id="lake" x2=".4" y2="1">
+              <stop stop-color="#efacba" />
+              <stop offset="1" stop-color="#314ea2" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#sky)" d="M0 0H1080V620H0Z" />
+          <circle cx="755" cy="270" r="102" fill="#fff2cb" />
+          <circle cx="755" cy="270" r="118" stroke="#ffdce866" fill="none" />
+          <path
+            fill="#6850a2"
+            d="M0 280L210 125L450 310L595 234L795 355L1020 210L1080 260V620H0Z"
+          />
+          <path
+            fill="#434188"
+            d="M0 240L200 220L330 328L535 285L687 370L879 280L945 288L1080 226V620H0Z"
+          />
+          <path fill="url(#lake)" d="M0 380H1080V620H0Z" />
+          <path
+            stroke="#ffe2ce"
+            opacity=".7"
+            stroke-width="4"
+            d="M659 389h187m-162 13h139m-152 14h163m-126 15h104m-88 19h56m-94 15h134"
+          />
+          <path
+            fill="#242963"
+            d="M0 270L285 366L513 417L224 425L524 487L0 610Z M1080 285L873 384L999 411L812 443L1080 478Z"
+          />
+          <path
+            fill="#111d49"
+            d="M0 363L310 480L140 505L530 620H0ZM1080 393L937 475L680 547L900 543L640 620H1080Z"
+          />
+        </svg>
+        <nav id="launch"></nav>
+        <div id="windows"></div>
+        <div id="dock">
+          <button id="show">Mesa</button>
+          <nav id="tasks"></nav>
+          <time id="clock"></time>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/LabOS">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

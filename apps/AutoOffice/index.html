@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AutoOffice</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #55339d;
+        --bright: #ccaaff;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td,
+      th {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        max-width: 400px;
+        overflow-wrap: anywhere;
+      }
+      th {
+        color: var(--accent);
+      }
+      textarea {
+        font-family: monospace;
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="">
+    <header>
+      <b><i aria-hidden="true">⇆</i>AutoOffice</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Automação de escritório</small>
+        <h1>Limpeza de planilhas</h1>
+        <p>
+          Padronize campos, retire duplicatas e revise o resultado antes de
+          baixar o CSV.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <div class="split">
+        <section>
+          <div class="row">
+            <h2>01 · Dados de entrada</h2>
+            <button id="example">Usar exemplo</button>
+          </div>
+          <label
+            >Arquivo CSV ou TXT em UTF-8 · até 2 MB<input
+              id="file"
+              type="file"
+              accept=".csv,.txt" /></label
+          ><label
+            >Ou cole as linhas abaixo<textarea
+              id="raw"
+              rows="8"
+              maxlength="2000000"
+            ></textarea>
+          </label>
+          <nav>
+            <button class="primary" id="run">Processar planilha →</button
+            ><button id="clear">Limpar</button>
+          </nav>
+        </section>
+        <section>
+          <h2>02 · Regras</h2>
+          <label
+            >Separador<select id="sep">
+              <option value=";">Ponto e vírgula</option>
+              <option value=",">Vírgula</option>
+              <option value="tab">Tabulação</option>
+            </select></label
+          >
+          <label
+            ><input type="checkbox" checked id="trim" /> Ajustar espaços nas
+            bordas</label
+          >
+          <label
+            ><input type="checkbox" checked id="dedup" /> Remover registros
+            repetidos</label
+          >
+          <label
+            ><input type="checkbox" checked id="blank" /> Remover linhas em
+            branco</label
+          >
+          <label
+            ><input type="checkbox" id="sort" /> Ordenar pela primeira
+            coluna</label
+          >
+          <small
+            >O primeiro registro é o cabeçalho. O arquivo permanece no
+            navegador. O ZIP inclui uma ferramenta Python para organizar cópias
+            por extensão.</small
+          >
+        </section>
+      </div>
+      <section>
+        <div class="row">
+          <h2>03 · Prévia de até 30 registros</h2>
+          <button id="save" disabled>Baixar CSV</button>
+        </div>
+        <div id="out" style="overflow: auto"></div>
+      </section>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/AutoOffice">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

@@ -4,6 +4,20 @@
 
 Site bilíngue em português e inglês, com tema claro e escuro. A página reúne minha formação técnica em Informática e Automação Industrial e projetos que podem ser explorados no navegador.
 
+## Laboratório de projetos
+
+| Código | Acesso | O que experimentar |
+| --- | --- | --- |
+| [IndusView](https://github.com/trenkiz17/IndusView) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/IndusView/) | Opere uma planta virtual, provoque uma falha na bomba e acompanhe o nível dos tanques. |
+| [ChamadoTI](https://github.com/trenkiz17/ChamadoTI) | [Instalação local](https://github.com/trenkiz17/ChamadoTI#comece-em-três-passos) | Conheça a central de suporte com chamados, inventário, prazos de SLA e perfis de acesso. |
+| [PC Doctor](https://github.com/trenkiz17/PC-Doctor) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/PC-Doctor/) | Explore a prévia simulada ou baixe o monitor para medir CPU, memória e disco localmente. |
+| [LabOS](https://github.com/trenkiz17/LabOS) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/LabOS/) | Abra janelas, salve notas e alterne entre os aplicativos do desktop virtual. |
+| [StockFlow](https://github.com/trenkiz17/StockFlow) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/StockFlow/) | Registre movimentações por código de barras e veja quais produtos precisam de reposição. |
+| [EnergyTrack](https://github.com/trenkiz17/EnergyTrack) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/EnergyTrack/) | Compare o consumo mensal dos aparelhos e simule uma redução no tempo de uso. |
+| [AutoOffice](https://github.com/trenkiz17/AutoOffice) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/AutoOffice/) | Remova duplicatas de um CSV no navegador ou organize cópias por extensão com Python. |
+| [AgendaPro](https://github.com/trenkiz17/AgendaPro) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/AgendaPro/) | Agende serviços, detecte conflitos por profissional e exporte compromissos para o calendário. |
+| [FinControl](https://github.com/trenkiz17/FinControl) | [Demonstração](https://trenkiz17.github.io/portifolio/apps/FinControl/) | Registre receitas e despesas e acompanhe a evolução de uma meta mensal. |
+
 ## Projetos em destaque
 
 - [AgroRisk 2.0](https://github.com/trenkiz17/Agro_risk2.0) — TCC sobre gestão de propriedades e safras. O painel exibido no site é ilustrativo.

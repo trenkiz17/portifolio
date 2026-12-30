@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StockFlow</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #2555b5;
+        --bright: #a7bfff;
+      }
+      #barcode {
+        text-align: center;
+        margin: 12px;
+        background: white;
+        color: black;
+        font-family: monospace;
+        padding: 8px;
+      }
+      section + section {
+        margin-top: 16px;
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="">
+    <header>
+      <b><i aria-hidden="true">◩</i>StockFlow</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Operação de estoque</small>
+        <h1>Controle de estoque</h1>
+        <p>
+          Registre entradas e saídas por código e confira os itens que precisam
+          de reposição.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <nav>
+        <button class="primary" id="new">＋ Cadastrar produto</button
+        ><button id="csv">Exportar estoque</button
+        ><button id="moves">Exportar histórico</button
+        ><button id="empty">Zerar exemplos e registros</button>
+      </nav>
+      <div class="split">
+        <section>
+          <h2>Produtos</h2>
+          <label
+            >Buscar ou ler código de barras<input
+              id="search"
+              type="search"
+              placeholder="Produto, fornecedor ou código" /></label
+          ><label><input type="checkbox" id="low" /> Só itens para repor</label>
+          <div id="list"></div>
+        </section>
+        <div>
+          <section>
+            <h2>Movimentar estoque</h2>
+            <form id="move">
+              <label>Produto<select id="product" required></select></label>
+              <div id="barcode"></div>
+              <label
+                >Operação<select id="type">
+                  <option>Entrada</option>
+                  <option>Saída</option>
+                </select></label
+              ><label
+                >Unidades<input
+                  id="amount"
+                  required
+                  type="number"
+                  min="1"
+                  max="1000000"
+                  value="1" /></label
+              ><button class="primary">Confirmar</button>
+            </form>
+          </section>
+          <section>
+            <h2>Movimentos recentes</h2>
+            <div id="recent"></div>
+          </section>
+        </div>
+      </div>
+      <dialog id="dialog">
+        <form id="add">
+          <h2>Produto</h2>
+          <label
+            >Código numérico<input
+              required
+              id="code"
+              pattern="[0-9]{1,18}"
+              maxlength="18" /></label
+          ><label>Produto<input id="name" required maxlength="70" /></label
+          ><label
+            >Fornecedor<input id="supplier" required maxlength="70" /></label
+          ><label
+            >Custo unitário (R$)<input
+              id="price"
+              required
+              type="number"
+              min="0"
+              max="1000000"
+              step=".01" /></label
+          ><label
+            >Mínimo em estoque<input
+              id="min"
+              type="number"
+              required
+              min="0"
+              max="1000000"
+          /></label>
+          <div class="row">
+            <button type="button" id="cancel">Cancelar</button
+            ><button class="primary">Salvar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/StockFlow">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

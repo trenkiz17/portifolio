@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PC Doctor</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      :root {
+        --base: #2851ba;
+        --bright: #79b4ff;
+      }
+    </style>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="night">
+    <header>
+      <b><i aria-hidden="true">✚</i>PC Doctor</b>
+      <nav>
+        <button id="theme">◐ Tema</button
+        ><button id="print">Imprimir / PDF</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <small>Diagnóstico de computador</small>
+        <h1>Monitor de recursos</h1>
+        <p>
+          Acompanhe processador, memória e disco. Compare picos de uso e exporte
+          o histórico.
+        </p>
+      </div>
+      <div id="stats"></div>
+      <nav>
+        <span class="badge" id="source">Prévia com dados fictícios</span
+        ><button id="pause">Pausar</button><button id="csv">Baixar CSV</button>
+      </nav>
+      <div class="split">
+        <section>
+          <h2>Uso de recursos · 60 amostras</h2>
+          <canvas id="graph" width="1100" height="280"></canvas>
+          <p>CPU em azul · Memória em verde · Disco em laranja</p>
+          <div id="bars"></div>
+        </section>
+        <section>
+          <h2>Resumo da sessão</h2>
+          <label id="scenario"
+            >Carga simulada<select id="load">
+              <option>Uso normal</option>
+              <option>CPU intensa</option>
+              <option>Pouca memória livre</option>
+            </select></label
+          >
+          <div id="peaks"></div>
+          <div class="line" id="notice"></div>
+          <small id="help"
+            >Para medir o próprio computador, baixe o repositório e execute
+            monitor.py conforme o README.</small
+          >
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>Leonardo Barbosa Silva · Projeto de portfólio</span
+      ><a href="https://github.com/trenkiz17/PC-Doctor">Código no GitHub ↗</a>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
