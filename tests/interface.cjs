@@ -17,12 +17,26 @@ for (const [k, n] of Object.entries({ web: 5, logic: 4, data: 4, support: 2, all
   $('[data-filter="' + k + '"]').click();
   assert.equal(d.querySelectorAll(".work:not([hidden])").length, n);
 }
+const search = $("#project-query");
+function typeSearch(value) {
+  search.value = value;
+  search.dispatchEvent(new w.Event("input"));
+}
+typeSearch("chamadoti flask");
+assert.equal(d.querySelectorAll(".work:not([hidden])").length, 1);
+assert.equal($(".work:not([hidden]) .work-actions a").hash, "#ChamadoTI");
+$('[data-filter="logic"]').click();
+assert.match($("#project-count").textContent, /Nenhum/);
+$("#reset-projects").click();
+assert.equal(d.querySelectorAll(".work:not([hidden])").length, 15);
+assert.match($('[data-i18n="edu1Desc"]').textContent, /estágio obrigatório/);
 $("#menu-toggle").click();
 assert.equal(d.activeElement, $("nav a"));
 d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
 assert.equal(d.activeElement, $("#menu-toggle"));
 $("#lang-toggle").click();
 assert.equal(d.documentElement.lang, "en");
+assert.match($('[data-i18n="edu1Desc"]').textContent, /mandatory internship/);
 assert.equal(d.querySelectorAll('a[href^="apps/"]').length, 8);
 assert.match($('[data-i18n="app0"]').textContent, /virtual plant/);
 assert.equal($(".work-actions a").textContent, "Open demo ↗");

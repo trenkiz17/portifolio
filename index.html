@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d16">
   <meta name="description"
-    content="Portfólio de Leonardo Barbosa — técnico em Informática pelo COTEMIG, com foco em desenvolvimento front-end, sistemas web e projetos de tecnologia.">
+    content="Leonardo Barbosa busca estágio em TI. Conheça os projetos de suporte, desenvolvimento web e automação industrial com demonstrações interativas.">
   <meta name="author" content="Leonardo Barbosa">
   <meta name="color-scheme" content="dark light">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Leonardo Barbosa | Desenvolvedor Front-end">
+  <meta property="og:title" content="Leonardo Barbosa | Suporte, Desenvolvimento e Automação">
   <meta property="og:description"
     content="Conheça meus projetos, minhas habilidades e minha jornada no desenvolvimento de software.">
   <meta property="og:url" content="https://trenkiz17.github.io/portifolio/">
@@ -26,7 +26,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <!-- Visual integrado: este arquivo funciona sem style.css externo -->
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <noscript>
     <style>
       .reveal {
@@ -36,7 +36,7 @@
     </style>
   </noscript>
   <meta name="portfolio-version" content="2026-10-22-estilo-idioma-integrados-v4">
-  <title>Leonardo Barbosa — Desenvolvedor Front-end</title>
+  <title>Leonardo Barbosa — Suporte, Desenvolvimento e Automação</title>
 </head>
 
 <body>
@@ -126,9 +126,9 @@
         <div class="hero-content">
           <div class="availability"><span class="availability-pulse"></span><span data-i18n="availability">ABERTO A
               OPORTUNIDADES DE ESTÁGIO</span><span class="availability-dot">✦</span></div>
-          <p class="hero-kicker" data-i18n="heroKicker">DESENVOLVIMENTO WEB  /  AUTOMAÇÃO</p>
+          <p class="hero-kicker" data-i18n="heroKicker">SUPORTE  /  DESENVOLVIMENTO  /  AUTOMAÇÃO</p>
           <h1 id="hero-title">Leonardo<br><span class="heading-gradient">Barbosa.</span></h1>
-          <p class="hero-description" data-i18n="heroDescription">Sou técnico em Informática e Automação Industrial. Desenvolvo interfaces e APIs, de uma loja de futebol a um simulador de elevador com fila de chamadas.</p>
+          <p class="hero-description" data-i18n="heroDescription">Desenvolvo aplicações para suporte e automação. No ChamadoTI, acompanho um problema até a solução. No IndusView, simulo falhas e observo como elas afetam a vazão de água.</p>
           <div class="hero-buttons">
             <a class="button button-primary" href="central/"><span data-i18n="heroProjects">Central de Projetos</span><svg>
                 <use href="#i-arrow" />
@@ -276,6 +276,12 @@
           <button type="button" data-filter="data" aria-pressed="false" data-i18n="data">Dados e APIs</button>
           <button type="button" data-filter="support" aria-pressed="false" data-i18n="support">Suporte</button>
         </div>
+        <div class="project-search" hidden>
+          <label for="project-query" data-i18n="searchProjects">Buscar por projeto ou tecnologia</label>
+          <div><input id="project-query" type="search" placeholder="Python, JavaScript, Flask…" autocomplete="off">
+            <button type="button" id="reset-projects" data-i18n="clearProjects">Limpar filtros</button></div>
+          <span id="project-count" role="status"></span>
+        </div>
         <div class="work-grid">
           <article class="work app-card" data-group="logic">
             <div class="art"><img src="https://raw.githubusercontent.com/trenkiz17/IndusView/main/painel.webp" alt="" loading="lazy" width="1280" height="880"></div>
@@ -294,9 +300,9 @@
             <div class="work-body">
               <small>Python · Flask · SQLite</small>
               <h3>ChamadoTI</h3>
-              <p data-i18n="app1">Conheça a central de suporte com chamados, inventário, prazos de SLA e perfis de acesso.</p>
+              <p data-i18n="app1">Abra um chamado na prévia e acompanhe a solução. A versão local inclui inventário, prazos e perfis de acesso.</p>
               <div class="work-actions">
-                <a href="https://github.com/trenkiz17/ChamadoTI#comece-em-três-passos" target="_blank" rel="noopener noreferrer" data-i18n="localSetup">Como instalar ↗</a>
+                <a href="central/#ChamadoTI" target="_blank" rel="noopener noreferrer" data-i18n="localSetup">Testar prévia ↗</a>
                 <a href="https://github.com/trenkiz17/ChamadoTI" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
               </div>
             </div>
@@ -549,10 +555,9 @@
           <article class="timeline-item reveal">
             <div class="timeline-circle">01</div>
             <div class="timeline-content">
-              <div class="timeline-row"><span class="timeline-status status-done"><span data-i18n="statusComplete">CONCLUÍDO</span></span></div>
+              <div class="timeline-row"><span class="timeline-status status-done"><span data-i18n="statusIT">DISCIPLINAS CONCLUÍDAS</span></span></div>
               <h3 data-i18n="edu1">Técnico em Informática</h3>
-              <p>COTEMIG</p><span class="timeline-description" data-i18n="edu1Desc">Programação, desenvolvimento de
-                sistemas, banco de dados e fundamentos de redes.</span>
+              <p>COTEMIG</p><span class="timeline-description" data-i18n="edu1Desc">Concluí as disciplinas de programação, bancos de dados e redes. Falta o estágio obrigatório para a emissão do diploma.</span>
             </div>
           </article>
           <article class="timeline-item reveal">
@@ -618,7 +623,7 @@
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- Tradução integrada: o seletor PT/EN não depende de um script.js antigo em cache. -->
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 
 </html>

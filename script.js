@@ -14,9 +14,9 @@
   const translations = {
     pt: {
       support: "Suporte",
-      localSetup: "Como instalar ↗",
+      localSetup: "Testar prévia ↗",
       app0: "Opere uma planta virtual, provoque uma falha na bomba e acompanhe o nível dos tanques.",
-      app1: "Conheça a central de suporte com chamados, inventário, prazos de SLA e perfis de acesso.",
+      app1: "Abra um chamado na prévia e acompanhe a solução. A versão local inclui inventário, prazos e perfis de acesso.",
       app2: "Explore a prévia simulada ou baixe o monitor para medir CPU, memória e disco localmente.",
       app3: "Abra janelas, salve notas e alterne entre os aplicativos do desktop virtual.",
       app4: "Registre movimentações por código de barras e veja quais produtos precisam de reposição.",
@@ -33,9 +33,9 @@
       navEducation: "Formação",
       navContact: "Contato",
       availability: "ABERTO A OPORTUNIDADES DE ESTÁGIO",
-      heroKicker: "DESENVOLVIMENTO WEB  /  AUTOMAÇÃO",
+      heroKicker: "SUPORTE  /  DESENVOLVIMENTO  /  AUTOMAÇÃO",
       heroDescription:
-        "Sou técnico em Informática e Automação Industrial. Desenvolvo interfaces e APIs, de uma loja de futebol a um simulador de elevador com fila de chamadas.",
+        "Desenvolvo aplicações para suporte e automação. No ChamadoTI, acompanho um problema até a solução. No IndusView, simulo falhas e observo como elas afetam a vazão de água.",
       heroProjects: "Central de Projetos",
       hubHelp: "Quer aprender a usar os projetos? Abra as demonstrações com instruções passo a passo.",
       hubLaunch: "Abrir Central de Projetos →",
@@ -133,9 +133,13 @@
       decorBuild: "CRIAR",
       decorRepeat: 'REPETIR<span class="accent-dot">.</span>',
       statusComplete: "CONCLUÍDO",
+      statusIT: "DISCIPLINAS CONCLUÍDAS",
+      searchProjects: "Buscar por projeto ou tecnologia",
+      clearProjects: "Limpar filtros",
+      noProjects: "Nenhum resultado. Tente outro termo ou limpe os filtros.",
       edu1: "Técnico em Informática",
       edu1Desc:
-        "Programação, desenvolvimento de sistemas, banco de dados e fundamentos de redes.",
+        "Concluí as disciplinas de programação, bancos de dados e redes. Falta o estágio obrigatório para a emissão do diploma.",
       edu2: "Ensino Médio",
       edu2School: "Formação escolar",
       edu2Desc:
@@ -160,9 +164,9 @@
     },
     en: {
       support: "IT support",
-      localSetup: "Setup guide ↗",
+      localSetup: "Try preview ↗",
       app0: "Operate a virtual plant, simulate a pump failure and track tank levels.",
-      app1: "Explore a local help desk with tickets, inventory, SLA tracking and role-based access.",
+      app1: "Create a ticket in the preview and track its resolution. The local version adds inventory, SLA tracking and user roles.",
       app2: "Explore simulated data or download the monitor for local CPU, memory and disk readings.",
       app3: "Open windows, save notes and switch apps on a virtual desktop.",
       app4: "Record stock movements by barcode and see which products need restocking.",
@@ -179,9 +183,9 @@
       navEducation: "Education",
       navContact: "Contact",
       availability: "OPEN TO INTERNSHIP OPPORTUNITIES",
-      heroKicker: "WEB DEVELOPMENT  /  AUTOMATION",
+      heroKicker: "IT SUPPORT  /  DEVELOPMENT  /  AUTOMATION",
       heroDescription:
-        "I trained in IT and industrial automation. I build interfaces and APIs, from a football shop to an elevator simulator with a call queue.",
+        "I build applications for IT support and automation. ChamadoTI tracks issues through resolution. IndusView simulates equipment faults and shows how they affect water flow.",
       heroProjects: "Project hub",
       hubHelp: "Try the demos with step-by-step instructions in Portuguese.",
       hubLaunch: "Open project hub →",
@@ -277,9 +281,13 @@
       decorBuild: "BUILD",
       decorRepeat: 'REPEAT<span class="accent-dot">.</span>',
       statusComplete: "COMPLETED",
-      edu1: "Computer Science Technical Program",
+      statusIT: "COURSEWORK COMPLETED",
+      searchProjects: "Search by project or technology",
+      clearProjects: "Clear filters",
+      noProjects: "No results. Try another term or clear the filters.",
+      edu1: "Technical Program in Information Technology",
       edu1Desc:
-        "Programming, software development, databases, and computer networks.",
+        "I completed coursework in programming, databases and networks. A mandatory internship is the remaining requirement for my diploma.",
       edu2: "High School",
       edu2School: "General education",
       edu2Desc:
@@ -346,13 +354,13 @@
     });
     const metas = {
       'meta[name="description"]': {
-        pt: "Portfólio de Leonardo Barbosa — técnico em Informática pelo COTEMIG, com foco em desenvolvimento front-end, sistemas web e projetos de tecnologia.",
-        en: "Portfolio of Leonardo Barbosa — IT graduate from COTEMIG, focused on front-end development, web systems and technology projects.",
+        pt: "Leonardo Barbosa busca estágio em TI. Conheça os projetos de suporte, desenvolvimento web e automação industrial com demonstrações interativas.",
+        en: "Leonardo Barbosa is looking for an IT internship. Explore IT support, web development and industrial automation projects.",
       },
       'meta[property="og:locale"]': { pt: "pt_BR", en: "en_US" },
       'meta[property="og:title"]': {
-        pt: "Leonardo Barbosa | Desenvolvedor Front-end",
-        en: "Leonardo Barbosa | Front-end Developer",
+        pt: "Leonardo Barbosa | Suporte, Desenvolvimento e Automação",
+        en: "Leonardo Barbosa | IT Support, Development and Automation",
       },
       'meta[property="og:description"]': {
         pt: "Conheça meus projetos, minhas habilidades e minha jornada no desenvolvimento de software.",
@@ -420,6 +428,7 @@
       }
     });
     translateUnmarkedContent(language);
+    updateGallery();
     languageButton.textContent = language === "pt" ? "EN" : "PT";
     languageButton.setAttribute(
       "aria-label",
@@ -429,8 +438,8 @@
       language === "pt" ? "Mudar para inglês" : "Switch to Portuguese";
     document.title =
       language === "pt"
-        ? "Leonardo Barbosa — Desenvolvedor Front-end"
-        : "Leonardo Barbosa — Front-end Developer";
+        ? "Leonardo Barbosa — Suporte, Desenvolvimento e Automação"
+        : "Leonardo Barbosa — IT Support, Development and Automation";
     applyTheme(currentTheme);
     menuButton.setAttribute(
       "aria-label",
@@ -481,17 +490,44 @@
 
   const filters = document.querySelector(".filters");
   const works = document.querySelectorAll(".work");
+  const search = document.getElementById("project-query");
+  const count = document.getElementById("project-count");
+  const normalize = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let category = "all";
+
+  function updateGallery() {
+    const terms = normalize(search.value.trim()).split(/\s+/);
+    let total = 0;
+    for (const card of works) {
+      const text = normalize(card.querySelector(".work-body").textContent);
+      card.hidden = (category !== "all" && category !== card.dataset.group)
+        || !terms.every((term) => text.includes(term));
+      if (!card.hidden) total++;
+    }
+    const label = currentLanguage === "pt" ? "projetos na galeria" : "gallery projects";
+    count.textContent = total ? total + " / " + works.length + " " + label
+      : translations[currentLanguage].noProjects;
+  }
+
+  function selectCategory(type) {
+    category = type;
+    filters.querySelectorAll("[data-filter]").forEach((button) =>
+      button.setAttribute("aria-pressed", String(button.dataset.filter === type))
+    );
+    updateGallery();
+  }
+
   filters.hidden = false;
+  document.querySelector(".project-search").hidden = false;
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
-    if (!button) return;
-    const type = button.dataset.filter;
-    filters
-      .querySelectorAll("button")
-      .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    works.forEach((card) => {
-      card.hidden = type !== "all" && type !== card.dataset.group;
-    });
+    if (button) selectCategory(button.dataset.filter);
+  });
+  search.addEventListener("input", updateGallery);
+  document.getElementById("reset-projects").addEventListener("click", () => {
+    search.value = "";
+    selectCategory("all");
+    search.focus();
   });
 
   function showToast(message) {

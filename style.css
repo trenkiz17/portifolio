@@ -2843,3 +2843,12 @@ h2 em {
 .central-call {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;border:1px solid var(--border);border-radius:16px;background:var(--accent-soft);padding:22px;margin:25px 0}
 .central-call p{color:var(--text);line-height:1.6;flex:1 1 300px}
 .central-call a{white-space:normal}
+.project-search:not([hidden]) {display:grid;gap:10px;margin:0 0 26px}
+.project-search label {font-weight:600}
+.project-search>div {display:flex;flex-wrap:wrap;gap:12px}
+.project-search input,.project-search button {font:inherit;color:var(--text);border:1px solid var(--border);background:var(--surface-2);padding:12px 16px;border-radius:12px}
+.project-search input {flex:1 1 230px;min-width:0}
+.project-search input::placeholder {color:var(--muted)}
+.project-search button {color:var(--accent);cursor:pointer}
+.project-search :is(input,button):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#project-count {font:13px/1.5 var(--mono);color:var(--muted)}
