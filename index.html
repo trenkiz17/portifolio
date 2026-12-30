@@ -26,7 +26,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
   <!-- Visual integrado: este arquivo funciona sem style.css externo -->
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
   <noscript>
     <style>
       .reveal {
@@ -96,6 +96,7 @@
         <a href="#projetos" class="nav-link" data-i18n="navProjects">Projetos</a>
         <a href="#habilidades" class="nav-link" data-i18n="navSkills">Habilidades</a>
         <a href="#formacao" class="nav-link" data-i18n="navEducation">Formação</a>
+        <a class="nav-link mobile-contact" href="#contato" data-i18n="navContact">Contato</a>
       </nav>
       <div class="header-actions">
         <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Switch to English"
@@ -125,10 +126,9 @@
         <div class="hero-content">
           <div class="availability"><span class="availability-pulse"></span><span data-i18n="availability">ABERTO A
               OPORTUNIDADES DE ESTÁGIO</span><span class="availability-dot">✦</span></div>
-          <p class="hero-kicker" data-i18n="heroKicker">OLÁ, PRAZER! EU SOU O LEONARDO <span class="wave">✳</span></p>
-          <h1 id="hero-title"><span data-i18n="heroLine1">Da automação</span><br><span class="heading-gradient"
-              data-i18n="heroLine2">às interfaces</span><br><span data-i18n="heroLine3">interativas.</span></h1>
-          <p class="hero-description" data-i18n="heroDescription">Sou Leonardo Barbosa, técnico em Informática e Automação Industrial. Crio interfaces para explorar dados, simular sistemas e resolver tarefas do dia a dia.</p>
+          <p class="hero-kicker" data-i18n="heroKicker">DESENVOLVIMENTO WEB  /  AUTOMAÇÃO</p>
+          <h1 id="hero-title">Leonardo<br><span class="heading-gradient">Barbosa.</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">Sou técnico em Informática e Automação Industrial. Desenvolvo interfaces e APIs, de uma loja de futebol a um simulador de elevador com fila de chamadas.</p>
           <div class="hero-buttons">
             <a class="button button-primary" href="#projetos"><span data-i18n="heroProjects">Explorar
                 projetos</span><svg>
@@ -143,8 +143,7 @@
           </div>
           <div class="hero-meta"><span class="meta-divider"></span><span><svg>
                 <use href="#i-location" />
-              </svg><span data-i18n="heroLocation">Belo Horizonte e região · Remoto</span></span><span
-              class="meta-separator">/</span><span data-i18n="heroRole">FRONT-END & SISTEMAS WEB</span></div>
+              </svg><span data-i18n="heroLocation">Belo Horizonte e região · Remoto</span></span></div>
         </div>
         <div class="hero-visual" aria-label="Fotografia de Leonardo Barbosa">
           <div class="portrait-outer">
@@ -154,12 +153,6 @@
             <div class="portrait-wash"></div>
             <div class="portrait-side-label" data-i18n="portraitSide">DEV / 2026 <span>·</span> PORTFÓLIO</div>
           </div>
-          <div class="floating-card code-floating"><span class="float-leds"><i></i><i></i><i></i></span><span
-              class="code-line"><span class="syntax-violet">const</span> <span class="syntax-light">leonardo</span> =
-              {</span><span class="code-line indent"><span data-i18n="codeFocus">foco:</span> <span
-                class="syntax-yellow">'front-end'</span>,</span><span class="code-line indent"><span
-                data-i18n="codeMindset">mentalidade:</span> <span class="syntax-yellow"
-                data-i18n="codeEvolve">'evoluir'</span></span><span class="code-line">};</span></div>
           <div class="floating-card photo-tag"><span class="tag-star">✳</span><span data-i18n="portraitTag">Curioso por
               natureza.<br>Dev por escolha.</span></div>
           <div class="portrait-index">01 <span>/</span> 05</div>
@@ -182,21 +175,17 @@
       <div class="container about-grid">
         <div class="section-heading reveal">
           <div class="eyebrow"><span class="number">01 /</span><span data-i18n="aboutEyebrow">QUEM SOU EU</span></div>
-          <h2 id="about-title" data-i18n="aboutTitle">Tecnologia é minha forma de <em>criar possibilidades.</em></h2>
+          <h2 id="about-title" data-i18n="aboutTitle">Entre sensores <em>e telas.</em></h2>
           <div class="heading-line"></div>
         </div>
         <div class="about-content reveal">
-          <p class="about-lead" data-i18n="aboutLead">Mais do que escrever código, gosto de entender problemas e
-            transformar ideias em soluções que façam sentido.</p>
-          <p data-i18n="aboutP1">Estudei Informática no COTEMIG e Automação Industrial no SESI SENAI. No simulador de elevador, por exemplo, transformei a lógica de chamadas e sensores em um painel que você pode testar no navegador.</p>
-          <p data-i18n="aboutP2">Tenho interesse especial em desenvolvimento front-end, mas também exploro back-end,
-            banco de dados e integração de sistemas. Meu objetivo é evoluir em projetos reais, colaborar com boas
-            equipes e construir experiências digitais cada vez melhores.</p>
-          <div class="about-note">
+          <p class="about-lead" data-i18n="aboutLead">O que acontece quando duas pessoas chamam o elevador ao mesmo tempo?</p>
+          <p data-i18n="aboutP1">No meu simulador, cada chamada entra em uma fila. Se alguém aperta o mesmo botão duas vezes, o elevador faz uma só parada. O painel mostra o andar atual e o próximo destino.</p>
+          <p data-i18n="aboutP2">A lógica veio dos meus estudos de Automação Industrial no SESI SENAI. No curso técnico em Informática do COTEMIG, aprendi a levar esse tipo de problema para o navegador e a trabalhar com bancos de dados e APIs.</p>
+          <a class="about-note" href="https://trenkiz17.github.io/felipe-barbosa/">
             <div class="about-note-icon">↗</div>
-            <div><strong data-i18n="aboutNoteTitle">Meu próximo passo</strong><span data-i18n="aboutNoteText">Uma
-                oportunidade de estágio em tecnologia para aprender, contribuir e crescer.</span></div>
-          </div>
+            <div><strong data-i18n="aboutNoteTitle">Teste o simulador ↗</strong><span data-i18n="aboutNoteText">Selecione o andar 1 e depois o 4. Acompanhe a sequência no painel.</span></div>
+          </a>
         </div>
       </div>
     </section>
@@ -207,9 +196,9 @@
           <div>
             <div class="eyebrow"><span class="number">02 /</span><span data-i18n="projectsEyebrow">TRABALHOS
                 SELECIONADOS</span></div>
-            <h2 id="projects-title" data-i18n="projectsTitle">Projetos que <em>contam histórias.</em></h2>
+            <h2 id="projects-title" data-i18n="projectsTitle">Projetos <em>em ação.</em></h2>
           </div>
-          <p data-i18n="projectsIntro">Conheça meu TCC e experimente os projetos diretamente no navegador.</p>
+          <p data-i18n="projectsIntro">Comece pelo meu TCC ou abra uma demonstração. Cada projeto inclui um link para o código.</p>
         </div>
         <article class="featured-project reveal">
           <div class="project-showcase" aria-label="Representação ilustrativa do painel AgroRisk">
@@ -260,7 +249,7 @@
           </div>
           <div class="featured-info">
             <div class="featured-top"><span class="project-label"><span class="label-indicator"></span><span
-                  data-i18n="featuredLabel">PROJETO EM DESTAQUE</span></span><span class="project-number">001</span>
+                  data-i18n="featuredLabel">TCC · PROJETO EM DESTAQUE</span></span><span class="project-number">001</span>
             </div>
             <div>
               <div class="project-category" data-i18n="agroCategory">SISTEMA WEB · GESTÃO RURAL</div>
@@ -277,70 +266,87 @@
                 </svg></span></a>
           </div>
         </article>
-        <div class="secondary-projects">
-          <article class="project-tile reveal">
-            <div class="tile-art portfolio-art">
-              <div class="tile-browser">
-                <div class="tile-browser-top"><i></i><i></i><i></i><span>FUT STYLE</span></div>
-                <div class="tile-browser-content"><span class="tile-overline" data-i18n="mockHello">FUT STYLE / 01</span>
-                  <div class="tile-big-text" data-i18n="tileDesignCode">Fut<span> / </span><br>Style<span>.</span></div>
-                  <div class="tile-fake-button"></div>
-                </div>
-              </div><span class="tile-watermark">02</span>
-            </div>
-            <div class="tile-content">
-              <div class="tile-heading">
-                <div>
-                  <p class="project-category" data-i18n="portfolioCategory">LOJA VIRTUAL</p>
-                  <h3 data-i18n="portfolioTitle">Fut Style</h3>
-                </div><a class="tile-link" href="https://trenkiz17.github.io/futslyle-leo/" target="_blank"
-                  rel="noopener noreferrer" aria-label="Abrir loja Fut Style"><svg>
-                    <use href="#i-up-right" />
-                  </svg></a>
+        <div class="filters" hidden>
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="all">Todos</button>
+          <button type="button" data-filter="web" aria-pressed="false" data-i18n="web">Interfaces</button>
+          <button type="button" data-filter="logic" aria-pressed="false" data-i18n="logic">Automação</button>
+          <button type="button" data-filter="data" aria-pressed="false" data-i18n="data">Dados e APIs</button>
+        </div>
+        <div class="work-grid">
+          <article class="work" data-group="web">
+            <div class="art art-0" aria-hidden="true"><img loading="lazy" src="https://trenkiz17.github.io/futslyle-leo/imgi/Lamine-Yamal-adidas.jpg" alt=""><b>FUT STYLE</b></div>
+            <div class="work-body">
+              <small>JavaScript · localStorage</small>
+              <h3 data-i18n="name0">Fut Style</h3>
+              <p data-i18n="desc0">Filtre o catálogo por time, salve favoritos e teste como o carrinho agrupa tamanhos diferentes.</p>
+              <div class="work-actions">
+                <a href="https://trenkiz17.github.io/futslyle-leo/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/futslyle-leo" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
               </div>
-              <p data-i18n="portfolioDescription">Filtre o catálogo, escolha um tamanho e simule um pedido. Os favoritos ficam salvos no navegador.</p>
-              <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
             </div>
           </article>
-          <article class="project-tile reveal">
-            <div class="tile-art lab-art elevator-art">
-              <div class="lab-grid"></div>
-              <div class="elevator-preview" aria-hidden="true">
-                <div class="elevator-top"><span class="elevator-led"></span><span data-i18n="mockElevator">ELEVADOR / DEMO</span><span>JS</span></div>
-                <div class="elevator-dashboard">
-                  <div class="elevator-shaft"><span class="floor floor-four">4</span><span
-                      class="floor floor-three active">3</span><span class="floor floor-two">2</span><span
-                      class="floor floor-one">1</span>
-                    <div class="elevator-car">▣</div>
-                  </div>
-                  <div class="elevator-status"><span data-i18n="mockFloor">ANDAR ATUAL</span><strong>3<span
-                        data-i18n="floorSuffix">º</span></strong><small data-i18n="mockStopped">● PARADO</small>
-                    <div class="elevator-controls"><i>1</i><i>2</i><i class="selected">3</i><i>4</i></div>
-                  </div>
-                </div>
-              </div><span class="tile-watermark">03</span>
-            </div>
-            <div class="tile-content">
-              <div class="tile-heading">
-                <div>
-                  <p class="project-category" data-i18n="labCategory">AUTOMAÇÃO · INTERFACE WEB</p>
-                  <h3 data-i18n="labTitle">Simulador de elevador</h3>
-                </div><a class="tile-link" href="https://trenkiz17.github.io/felipe-barbosa/" target="_blank"
-                  rel="noopener noreferrer" aria-label="Abrir simulador de elevador"><svg>
-                    <use href="#i-up-right" />
-                  </svg></a>
+          <article class="work" data-group="logic">
+            <div class="art art-1" aria-hidden="true"><div class="board"><span>▲ 03</span><div>01　02　<strong>03</strong>　04</div></div></div>
+            <div class="work-body">
+              <small>JavaScript · Node.js</small>
+              <h3 data-i18n="name1">Simulador de elevador</h3>
+              <p data-i18n="desc1">Acompanhe quatro andares, chamadas em fila e sensores simulados pelo teclado ou pela tela.</p>
+              <div class="work-actions">
+                <a href="https://trenkiz17.github.io/felipe-barbosa/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/felipe-barbosa" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
               </div>
-              <p data-i18n="labDescription">Chame o elevador para dois andares e acompanhe a fila, os sensores e a posição da cabine. O painel funciona sem hardware externo.</p>
-              <div class="project-tags"><span>JavaScript</span><span data-i18n="tagWebInterface">Interface web</span><span
-                  data-i18n="practiceTag">Simulação</span></div>
+            </div>
+          </article>
+          <article class="work" data-group="web">
+            <div class="art art-2" aria-hidden="true"><img loading="lazy" src="https://trenkiz17.github.io/xexeu5beerrestaurante/assets/prato-mineiro.webp" alt=""><b>Xexéu 5</b></div>
+            <div class="work-body">
+              <small>JavaScript · Node.js</small>
+              <h3 data-i18n="name2">Xexéu 5</h3>
+              <p data-i18n="desc2">Escolha um dia da semana e monte uma marmita. Confira o total ao mudar o tamanho e a quantidade.</p>
+              <div class="work-actions">
+                <a href="https://trenkiz17.github.io/xexeu5beerrestaurante/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/xexeu5beerrestaurante" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" data-group="web">
+            <div class="art art-3" aria-hidden="true"><div class="address"><span>FB</span><div>Fábio Dias<div></div></div> ★</div></div>
+            <div class="work-body">
+              <small>JavaScript · localStorage</small>
+              <h3 data-i18n="name3">Agenda local</h3>
+              <p data-i18n="desc3">Busque por “Fabio” para encontrar “Fábio”. Marque um favorito e recarregue a página para testar a persistência.</p>
+              <div class="work-actions">
+                <a href="https://trenkiz17.github.io/-LocalStorage/" target="_blank" rel="noopener noreferrer" data-i18n="demo">Abrir demo ↗</a>
+                <a href="https://github.com/trenkiz17/-LocalStorage" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" data-group="data">
+            <div class="art art-4" aria-hidden="true"><div class="books"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="work-body">
+              <small>Python · Flask · Jinja</small>
+              <h3 data-i18n="name4">Entrelinhas</h3>
+              <p data-i18n="desc4">Explore o catálogo de 52 livros, os filtros por disponibilidade e os testes de integração da API local.</p>
+              <div class="work-actions">
+                <a href="https://github.com/trenkiz17/aula_Jinja_-Correto#readme" target="_blank" rel="noopener noreferrer" data-i18n="docs">Documentação ↗</a>
+                <a href="https://github.com/trenkiz17/aula_Jinja_-Correto/blob/main/napp.py" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work" data-group="data">
+            <div class="art art-5" aria-hidden="true"><svg viewBox="0 0 360 120" width="85%" height="75%" fill="none"><path d="M0 25H360 M0 60H360 M0 95H360" stroke="#ffffff29"/><path d="M0 98L30 59L60 79L90 28L120 62L150 43L180 84L210 59L240 69L270 28L300 50L330 7L360 13" stroke="#91afe9" stroke-width="2"/><path d="M0 95Q70 39 128 55T240 61L360 17" stroke="#c4ffcf" stroke-width="4"/></svg></div>
+            <div class="work-body">
+              <small>Python · pandas · Matplotlib</small>
+              <h3 data-i18n="name5">Análise de transações</h3>
+              <p data-i18n="desc5">Veja como a média móvel ajuda a interpretar a variação diária em uma base de transações simuladas.</p>
+              <div class="work-actions">
+                <a href="https://github.com/trenkiz17/Atividade-de-Fixa-o-05-python/blob/main/outputs/grafico_transacoes_diarias.png" target="_blank" rel="noopener noreferrer" data-i18n="study">Ver análise ↗</a>
+                <a href="https://github.com/trenkiz17/Atividade-de-Fixa-o-05-python" target="_blank" rel="noopener noreferrer" data-i18n="source">Código ↗</a>
+              </div>
             </div>
           </article>
         </div>
-        <div class="demo-links">
-          <a href="https://trenkiz17.github.io/xexeu5beerrestaurante/"><small>01 / XEXÉU 5</small><strong data-i18n="restaurantDemo">Monte sua marmita ↗</strong></a>
-          <a href="https://trenkiz17.github.io/-LocalStorage/"><small>02 / LOCALSTORAGE</small><strong data-i18n="agendaDemo">Explore a agenda ↗</strong></a>
-        </div>
-        <div class="projects-bottom reveal"><span data-i18n="moreProjects">Mais projetos para experimentar</span><a
+        <div class="projects-bottom reveal"><span data-i18n="moreProjects">Outros estudos</span><a
             href="https://github.com/trenkiz17?tab=repositories" target="_blank" rel="noopener noreferrer"><span
               data-i18n="allProjects">Explorar todos os repositórios</span><svg>
               <use href="#i-up-right" />
@@ -354,119 +360,11 @@
           <div>
             <div class="eyebrow"><span class="number">03 /</span><span data-i18n="skillsEyebrow">MINHA CAIXA DE
                 FERRAMENTAS</span></div>
-            <h2 id="skills-title" data-i18n="skillsTitle">Tecnologias que <em>movem minhas ideias.</em></h2>
+            <h2 id="skills-title" data-i18n="skillsTitle">Ferramentas <em>que uso.</em></h2>
           </div>
-          <p data-i18n="skillsIntro">Ferramentas que uso em projetos e estudos, sempre com espaço para aprender a
-            próxima.</p>
+          <p data-i18n="skillsIntro">No front-end, trabalho com JavaScript puro. Para aplicações com dados, uso Flask, SQL e Laravel.</p>
         </div>
 
-        <div class="languages-feature reveal" aria-label="Tecnologias em destaque">
-          <div class="languages-feature-head">
-            <div class="languages-feature-title">
-              <span class="languages-overline" data-i18n="languageLabel">LINGUAGENS, BANCO DE DADOS & FERRAMENTAS</span>
-              <h3 data-i18n="languageTitle">Minhas tecnologias<span>.</span></h3>
-            </div>
-            <p data-i18n="languageIntro">Linguagens, bancos de dados e ferramentas do meu portfólio original e dos meus
-              projetos, organizados por área.</p>
-          </div>
-          <div class="language-grid">
-            <article class="language-card lang-html">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">&lt;/&gt;</span><span
-                  class="language-index">01 / 08</span></div>
-              <div class="language-detail"><span class="language-category" data-i18n="languageCategoryWeb">WEB /
-                  ESTRUTURA</span>
-                <h4>HTML<span>5</span></h4>
-                <p data-i18n="languageHtml">Estruturação semântica de páginas e conteúdo web.</p>
-              </div>
-              <div class="language-footer"><span class="language-status"><i></i><span data-i18n="languageProjects">Uso
-                    em projetos</span></span><span class="language-arrow" aria-hidden="true">↗</span></div>
-            </article>
-            <article class="language-card lang-css">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">#</span><span
-                  class="language-index">02 / 08</span></div>
-              <div class="language-detail"><span class="language-category" data-i18n="languageCategoryStyle">WEB /
-                  ESTILIZAÇÃO</span>
-                <h4>CSS<span>3</span></h4>
-                <p data-i18n="languageCss">Layouts responsivos, estilização e apresentação visual.</p>
-              </div>
-              <div class="language-footer"><span class="language-status"><i></i><span data-i18n="languageProjects">Uso
-                    em projetos</span></span><span class="language-arrow" aria-hidden="true">↗</span></div>
-            </article>
-            <article class="language-card lang-js">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">JS</span><span
-                  class="language-index">03 / 08</span></div>
-              <div class="language-detail"><span class="language-category" data-i18n="languageCategoryLogic">WEB /
-                  INTERATIVIDADE</span>
-                <h4>Java<span>Script</span></h4>
-                <p data-i18n="languageJs">Funcionalidades dinâmicas e interações nas interfaces.</p>
-              </div>
-              <div class="language-footer"><span class="language-status"><i></i><span data-i18n="languageProjects">Uso
-                    em projetos</span></span><span class="language-arrow" aria-hidden="true">↗</span></div>
-            </article>
-            <article class="language-card lang-py">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">Py</span><span
-                  class="language-index">04 / 08</span></div>
-              <div class="language-detail"><span class="language-category" data-i18n="languageCategoryBackend">LÓGICA /
-                  BACK-END</span>
-                <h4>Python<span>.</span></h4>
-                <p data-i18n="languagePy">Fundamentos de lógica, programação e desenvolvimento com Python.</p>
-              </div>
-              <div class="language-footer"><span class="language-status learning"><i></i><span
-                    data-i18n="languageBasic">Conhecimento básico</span></span><span class="language-arrow"
-                  aria-hidden="true">↗</span></div>
-            </article>
-            <article class="language-card lang-csharp">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">C#</span><span
-                  class="language-index">05 / 08</span></div>
-              <div class="language-detail"><span class="language-category"
-                  data-i18n="languageCategoryCompiled">PROGRAMAÇÃO / C#</span>
-                <h4>C<span>#</span></h4>
-                <p data-i18n="languageCsharp">Linguagem presente no meu portfólio original e nos estudos de programação.
-                </p>
-              </div>
-              <div class="language-footer"><span class="language-status learning"><i></i><span
-                    data-i18n="languageAcademic">Conhecimento acadêmico</span></span><span class="language-arrow"
-                  aria-hidden="true">↗</span></div>
-            </article>
-            <article class="language-card lang-mysql">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">DB</span><span
-                  class="language-index">06 / 08</span></div>
-              <div class="language-detail"><span class="language-category" data-i18n="languageCategoryDatabase">BANCO DE
-                  DADOS / SQL</span>
-                <h4>My<span>SQL</span></h4>
-                <p data-i18n="languageMysql">Banco de dados relacional para organizar e consultar informações.</p>
-              </div>
-              <div class="language-footer"><span class="language-status"><i></i><span
-                    data-i18n="languageStudies">Estudos e projetos</span></span><span class="language-arrow"
-                  aria-hidden="true">↗</span></div>
-            </article>
-            <article class="language-card lang-ubuntu">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">$ _</span><span
-                  class="language-index">07 / 08</span></div>
-              <div class="language-detail"><span class="language-category" data-i18n="languageCategorySystem">SISTEMA /
-                  LINUX</span>
-                <h4>Ub<span>untu</span></h4>
-                <p data-i18n="languageUbuntu">Sistema Linux e ambiente de trabalho para estudos de TI.</p>
-              </div>
-              <div class="language-footer"><span class="language-status learning"><i></i><span
-                    data-i18n="languageAcademic">Conhecimento acadêmico</span></span><span class="language-arrow"
-                  aria-hidden="true">↗</span></div>
-            </article>
-            <article class="language-card lang-microsoft">
-              <div class="language-top"><span class="language-symbol" aria-hidden="true">M365</span><span
-                  class="language-index">08 / 08</span></div>
-              <div class="language-detail"><span class="language-category"
-                  data-i18n="languageCategoryMicrosoft">PRODUTIVIDADE / OFFICE</span>
-                <h4>Microsoft <span>365</span></h4>
-                <p data-i18n="languageMicrosoft">Word, Excel, PowerPoint e ferramentas de produtividade do Microsoft
-                  365.</p>
-              </div>
-              <div class="language-footer"><span class="language-status"><i></i><span
-                    data-i18n="languageIntermediate">Intermediário</span></span><span class="language-arrow"
-                  aria-hidden="true">↗</span></div>
-            </article>
-          </div>
-        </div>
         <div class="skills-categories">
           <div class="skill-group reveal">
             <div class="skill-group-header"><span class="skill-icon">&lt;/&gt;</span>
@@ -487,7 +385,7 @@
               </div>
             </div>
             <p data-i18n="skillGroup2Desc">Programação, servidores e tecnologias de banco de dados.</p>
-            <div class="skill-pills"><span data-i18n="pillPython" data-i18n-text><b class="colored-dot green"></b>Python
+            <div class="skill-pills"><span>Flask</span><span>Laravel</span><span data-i18n="pillPython" data-i18n-text><b class="colored-dot green"></b>Python
                 · básico</span><span><b class="colored-dot violet"></b>C#</span><span data-i18n="pillDatabases"
                 data-i18n-text><b class="colored-dot blue"></b>Banco de Dados</span><span><b
                   class="colored-dot orange"></b>MySQL / SQL</span><span data-i18n="pillRest" data-i18n-text><b
@@ -520,10 +418,7 @@
                   class="colored-dot orange"></b>Eletricidade · básico</span></div>
           </div>
         </div>
-        <div class="skills-note reveal"><span>✳</span>
-          <p data-i18n="skillsNote">Não é sobre saber tudo. É sobre continuar aprendendo e aplicar o conhecimento para
-            resolver problemas reais.</p>
-        </div>
+        
       </div>
     </section>
 
@@ -532,9 +427,8 @@
         <div class="education-intro reveal">
           <div class="eyebrow"><span class="number">04 /</span><span data-i18n="educationEyebrow">MINHA JORNADA</span>
           </div>
-          <h2 id="education-title" data-i18n="educationTitle">Aprendendo hoje.<br><em>Construindo amanhã.</em></h2>
-          <p data-i18n="educationIntro">Minha trajetória reúne tecnologia, fundamentos de informática e conhecimentos de
-            automação industrial.</p>
+          <h2 id="education-title" data-i18n="educationTitle">Formação <em>técnica.</em></h2>
+          <p data-i18n="educationIntro">Do controle de processos industriais ao desenvolvimento de sistemas web.</p>
           <div class="education-decoration" aria-hidden="true"><span data-i18n="decorLearn">APRENDER</span><span
               data-i18n="decorBuild">CRIAR</span><span data-i18n="decorRepeat">REPETIR<span
                 class="accent-dot">.</span></span></div>
@@ -552,8 +446,7 @@
           <article class="timeline-item reveal">
             <div class="timeline-circle">02</div>
             <div class="timeline-content">
-              <div class="timeline-row"><span class="timeline-status"><i></i><span data-i18n="statusProgress">EM
-                    ANDAMENTO</span></span><span>2023 — 2026</span></div>
+              <div class="timeline-row"><span>2023 — 2026</span></div>
               <h3 data-i18n="edu2">Ensino Médio</h3>
               <p data-i18n="edu2School">Formação escolar</p><span class="timeline-description"
                 data-i18n="edu2Desc">Formação geral integrada ao desenvolvimento de competências acadêmicas e
@@ -583,12 +476,11 @@
             <div class="eyebrow"><span class="number">05 /</span><span data-i18n="contactEyebrow">VAMOS NOS
                 CONECTAR?</span></div><span class="contact-asterisk">✺</span>
           </div>
-          <h2 id="contact-title" data-i18n="contactTitle">Tem uma ideia?<br><em>Vamos conversar.</em></h2>
-          <p data-i18n="contactDescription">Estou em busca de oportunidades para evoluir e colocar minhas habilidades em
-            prática. Se quiser trocar uma ideia sobre tecnologia, projetos ou estágio, será um prazer conversar.</p>
+          <h2 id="contact-title" data-i18n="contactTitle">Vamos <em>conversar?</em></h2>
+          <p data-i18n="contactDescription">Busco estágio em TI em Belo Horizonte e região ou remoto. Tenho interesse em desenvolvimento, suporte, infraestrutura e automação.</p>
           <div class="contact-buttons"><a class="button button-primary button-contact"
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leonardosilva200826%40gmail.com"
-              target="_blank" rel="noopener noreferrer"><svg>
+              href="mailto:leonardosilva200826@gmail.com"
+               rel="noopener noreferrer"><svg>
                 <use href="#i-mail" />
               </svg><span data-i18n="sendEmail">Enviar um e-mail</span><svg>
                 <use href="#i-up-right" />
@@ -597,8 +489,8 @@
                 <use href="#i-copy" />
               </svg><span data-i18n="copyEmail">Copiar e-mail</span></button></div>
           <div class="contact-details"><a
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=leonardosilva200826%40gmail.com"
-              target="_blank" rel="noopener noreferrer">leonardosilva200826@gmail.com</a><a
+              href="mailto:leonardosilva200826@gmail.com"
+               rel="noopener noreferrer">leonardosilva200826@gmail.com</a><a
               href="https://github.com/trenkiz17" target="_blank" rel="noopener noreferrer">github.com/trenkiz17 <svg>
                 <use href="#i-up-right" />
               </svg></a><a href="https://www.linkedin.com/in/leonardo-barbosa-silva-b9122734b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
@@ -614,7 +506,7 @@
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- Tradução integrada: o seletor PT/EN não depende de um script.js antigo em cache. -->
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 
 </html>

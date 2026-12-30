@@ -1,0 +1,10 @@
+{
+  "name": "leonardo-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node tests/interface.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
