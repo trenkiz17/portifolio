@@ -36,7 +36,9 @@
       heroKicker: "DESENVOLVIMENTO WEB  /  AUTOMAÇÃO",
       heroDescription:
         "Sou técnico em Informática e Automação Industrial. Desenvolvo interfaces e APIs, de uma loja de futebol a um simulador de elevador com fila de chamadas.",
-      heroProjects: "Explorar projetos",
+      heroProjects: "Central de Projetos",
+      hubHelp: "Quer aprender a usar os projetos? Abra as demonstrações com instruções passo a passo.",
+      hubLaunch: "Abrir Central de Projetos →",
       heroLocation: "Belo Horizonte e região · Remoto",
       portraitSide: "DEV / 2026 <span>·</span> PORTFÓLIO",
       portraitTag: "Curioso por natureza.<br>Dev por escolha.",
@@ -180,7 +182,9 @@
       heroKicker: "WEB DEVELOPMENT  /  AUTOMATION",
       heroDescription:
         "I trained in IT and industrial automation. I build interfaces and APIs, from a football shop to an elevator simulator with a call queue.",
-      heroProjects: "Explore projects",
+      heroProjects: "Project hub",
+      hubHelp: "Try the demos with step-by-step instructions in Portuguese.",
+      hubLaunch: "Open project hub →",
       heroLocation: "Greater Belo Horizonte · Remote",
       portraitSide: "DEV / 2026 <span>·</span> PORTFOLIO",
       portraitTag: "Curious by nature.<br>Developer by choice.",

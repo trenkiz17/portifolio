@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChamadoTI · Prévia</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f3f5fb;
+        color: #162442;
+        margin: 0;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      header {
+        background: #111b34;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 18px 5%;
+      }
+      header b {
+        font-size: 22px;
+      }
+      main {
+        width: 92%;
+        margin: auto;
+      }
+      form,
+      .board,
+      section {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      section {
+        flex-direction: column;
+        flex: 1 1 165px;
+        background: #e5eaf5;
+        padding: 12px;
+        border-radius: 14px;
+        min-width: 0;
+      }
+      article {
+        padding: 14px;
+        background: white;
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 4px;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.04em;
+        margin: 20px 0 8px;
+      }
+      p {
+        color: #51607a;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        border: 1px solid #d5dbec;
+        background: white;
+        padding: 10px;
+        border-radius: 9px;
+        max-width: 100%;
+      }
+      button {
+        cursor: pointer;
+        background: #574de0;
+        color: white;
+        font-weight: 600;
+        border: none;
+      }
+      form {
+        margin: 20px 0;
+      }
+      input {
+        min-width: 0;
+        flex: 1 1 200px;
+      }
+      small {
+        display: block;
+        color: #594bd2;
+        font-weight: 650;
+      }
+      article button {
+        margin-top: 14px;
+        width: 100%;
+      }
+      #reset {
+        background: white;
+        color: #5146c8;
+      }
+      li {
+        overflow-wrap: anywhere;
+      }
+      footer {
+        margin: 20px 0;
+        color: #54637b;
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>ChamadoTI</b><span>Prévia interativa</span></header>
+    <main>
+      <h1>Fila de suporte</h1>
+      <p id="summary" role="status"></p>
+      <form>
+        <input
+          aria-label="Assunto"
+          placeholder="Assunto do chamado"
+          required
+          maxlength="100"
+          pattern=".*\S.*"
+        /><select aria-label="Prioridade">
+          <option>Normal</option>
+          <option>Alta</option>
+          <option>Crítica</option>
+          <option>Baixa</option></select
+        ><button>Abrir chamado</button>
+      </form>
+      <div class="board"></div>
+      <h3>Histórico</h3>
+      <ol></ol>
+      <button id="reset">Reiniciar prévia</button>
+      <footer>
+        Simulação temporária. Use apenas informações fictícias. A versão em
+        Python tem login, inventário e relatórios.
+      </footer>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const states = ["Aberto", "Em atendimento", "Resolvido"];
+      let tickets = [
+        ["Impressora offline", "Alta", 1],
+        ["Configurar monitor", "Normal", 2],
+      ];
+      function render() {
+        $(".board").replaceChildren();
+        const count = tickets.filter((t) => t[2] < 2).length;
+        $("#summary").textContent =
+          "Pendências · " +
+          count +
+          "   |   Resolvidos · " +
+          (tickets.length - count);
+        states.forEach((label, i) => {
+          const col = document.createElement("section");
+          const h = document.createElement("h2");
+          h.textContent = label;
+          col.append(h);
+          tickets.forEach((t, j) => {
+            if (t[2] !== i) return;
+            const card = document.createElement("article"),
+              info = document.createElement("small");
+            info.textContent = "#" + (j + 1) + " · " + t[1];
+            card.append(info, t[0]);
+            const b = document.createElement("button");
+            b.textContent = ["Atender", "Resolver", "Reabrir"][i];
+            b.onclick = () => {
+              t[2] = (i + 1) % 3;
+              log(j);
+              render();
+            };
+            card.append(b);
+            col.append(card);
+          });
+          $(".board").append(col);
+        });
+      }
+      function log(j) {
+        const li = document.createElement("li");
+        li.textContent =
+          "#" + (j + 1) + " · " + tickets[j][0] + " · " + states[tickets[j][2]];
+        $("ol").prepend(li);
+      }
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        tickets.push([$("input").value.trim(), $("select").value, 0]);
+        log(tickets.length - 1);
+        $("form").reset();
+        render();
+      };
+      $("#reset").onclick = () => location.reload();
+      render();
+    </script>
+  </body>
+</html>

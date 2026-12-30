@@ -4,6 +4,8 @@
 
 Site bilíngue em português e inglês, com tema claro e escuro. A página reúne minha formação técnica em Informática e Automação Industrial e projetos que podem ser explorados no navegador.
 
+[Abrir a Central de Projetos](https://trenkiz17.github.io/portifolio/central/) para testar nove aplicações com guias interativos em português.
+
 ## Laboratório de projetos
 
 | Código | Acesso | O que experimentar |

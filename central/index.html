@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Central de Projetos · Leonardo Barbosa</title>
+    <link rel="stylesheet" href="central.css" />
+    <script src="central.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./index.html"><b>LB</b> Leonardo Barbosa</a
+      ><a href="../index.html" id="back">← Portfólio</a>
+    </header>
+    <main id="home">
+      <div class="intro">
+        <div>
+          <small>LABORATÓRIO INTERATIVO</small>
+          <h1>Central de <em>Projetos</em></h1>
+          <p>
+            Escolha um projeto para abrir no navegador. O guia fica ao lado da
+            tela enquanto você testa cada função.
+          </p>
+        </div>
+        <div class="counter">
+          <strong id="count">0 / 9</strong> guias concluídos<progress
+            id="progress"
+            max="9"
+            value="0"
+            aria-label="Guias concluídos"
+          ></progress>
+        </div>
+      </div>
+      <nav id="filters" aria-label="Categorias"></nav>
+      <div id="cards"></div>
+      <footer>
+        Use dados fictícios nas demonstrações. O progresso fica neste navegador.
+        <button id="reset">Zerar progresso</button>
+      </footer>
+    </main>
+    <main id="room" hidden>
+      <nav>
+        <a href="#" id="return">← Todos os projetos</a
+        ><button id="toggle">Ocultar guia</button
+        ><a id="full" target="_blank" rel="noopener">Abrir em outra aba ↗</a>
+      </nav>
+      <div class="workspace">
+        <aside id="guide">
+          <small id="topic"></small>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="purpose"></p>
+          <h3>Faça este teste</h3>
+          <ol id="steps"></ol>
+          <p id="result"></p>
+          <button id="done" class="primary"></button>
+          <details>
+            <summary>Como explicar em uma entrevista</summary>
+            <p id="pitch"></p>
+          </details>
+          <details id="local">
+            <summary>Como rodar no computador</summary>
+            <div id="install"></div>
+          </details>
+          <nav>
+            <a id="source" target="_blank" rel="noopener">Código ↗</a
+            ><a id="zip">Baixar ZIP ↓</a>
+          </nav>
+        </aside>
+        <div id="screen"></div>
+      </div>
+    </main>
+  </body>
+</html>

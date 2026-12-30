@@ -2839,3 +2839,7 @@ h2 em {
 .app-card .art img{object-position:top;transition:transform .32s ease}
 @media(prefers-reduced-motion:no-preference){.app-card:hover .art img{transform:scale(1.025)}}
 @media(min-width:1120px){.work-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.work-body{padding:22px}.work-actions{flex-wrap:wrap;gap:12px}}
+
+.central-call {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;border:1px solid var(--border);border-radius:16px;background:var(--accent-soft);padding:22px;margin:25px 0}
+.central-call p{color:var(--text);line-height:1.6;flex:1 1 300px}
+.central-call a{white-space:normal}
